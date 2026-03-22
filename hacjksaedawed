@@ -1,0 +1,939 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+-- Create Ultimate Window
+local Window = Rayfield:CreateWindow({
+    Name = "⚡PlushyHUB ⚡",
+    LoadingTitle = "Cool Scripts...",
+    LoadingSubtitle = "40+ Features Per Tab | Most OP Collection",
+    ConfigurationSaving = {
+        Enabled = true,
+        FolderName = "MegaConfig",
+        FileName = "MegaSettings"
+    },
+    Discord = {
+        Enabled = true,
+        Invite = "https://discord.gg/Er4svGB7tZ",
+        RememberJoins = true
+    },
+    KeySystem = true,
+    KeySettings = {
+        Title = "Cool key",
+        Subtitle = "Discord Exclusive Key",
+        Note = "Join Discord for key*https://discord.gg/Er4svGB7tZ*",
+        FileName = "MegaKey",
+        SaveKey = true,
+        GrabKeyFromSite = false,
+        Key = {"discord"}
+    }
+})
+
+-- 🔥 MAIN TAB - 20+ Features
+local MainTab = Window:CreateTab("🔥 MAIN", 7733960981)
+
+-- Section 1: Movement Hacks
+MainTab:CreateSection("🚀 MOVEMENT HACKS")
+
+MainTab:CreateButton({
+    Name = "1. Advanced Fly V3",
+    Callback = function()
+        loadstring(game:HttpGet('https://raw.githubusercontent.com/XNEOFF/FlyGuiV3/main/FlyGuiV3.txt'))()
+    end,
+})
+
+MainTab:CreateToggle({
+    Name = "2. Infinite Jump",
+    CurrentValue = false,
+    Flag = "InfJump",
+    Callback = function(Value)
+        local InfiniteJumpEnabled = Value
+        game:GetService("UserInputService").JumpRequest:connect(function()
+            if InfiniteJumpEnabled then
+                game:GetService("Players").LocalPlayer.Character:FindFirstChildOfClass('Humanoid'):ChangeState("Jumping")
+            end
+        end)
+    end,
+})
+
+MainTab:CreateSlider({
+    Name = "3. WalkSpeed",
+    Range = {16, 500},
+    Increment = 10,
+    Suffix = "studs",
+    CurrentValue = 16,
+    Flag = "WalkSpeed",
+    Callback = function(Value)
+        game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = Value
+    end,
+})
+
+MainTab:CreateSlider({
+    Name = "4. JumpPower",
+    Range = {50, 1000},
+    Increment = 25,
+    Suffix = "power",
+    CurrentValue = 50,
+    Flag = "JumpPower",
+    Callback = function(Value)
+        game.Players.LocalPlayer.Character.Humanoid.JumpPower = Value
+    end,
+})
+
+MainTab:CreateToggle({
+    Name = "5. Noclip",
+    CurrentValue = false,
+    Flag = "Noclip",
+    Callback = function(Value)
+        local noclip = Value
+        game:GetService('RunService').Stepped:connect(function()
+            if noclip then
+                game.Players.LocalPlayer.Character.Humanoid:ChangeState(11)
+            end
+        end)
+    end,
+})
+
+MainTab:CreateButton({
+    Name = "6. Teleport to Mouse",
+    Callback = function()
+        local player = game.Players.LocalPlayer
+        local mouse = player:GetMouse()
+        player.Character:MoveTo(mouse.Hit.p)
+    end,
+})
+
+-- Section 2: Visual Hacks
+MainTab:CreateSection("👁️ VISUAL HACKS")
+
+MainTab:CreateButton({
+    Name = "7. Full ESP Suite",
+    Callback = function()
+        for i,v in pairs(game.Players:GetPlayers()) do
+            if v ~= game.Players.LocalPlayer then
+                local highlight = Instance.new("Highlight")
+                highlight.Parent = v.Character
+                highlight.FillColor = Color3.fromRGB(255, 0, 0)
+                highlight.OutlineColor = Color3.fromRGB(255, 255, 255)
+                highlight.Name = "ESP_Highlight"
+            end
+        end
+    end,
+})
+
+MainTab:CreateButton({
+    Name = "8. Chams (X-Ray)",
+    Callback = function()
+        for i,v in pairs(game.Players:GetPlayers()) do
+            if v ~= game.Players.LocalPlayer and v.Character then
+                for _,part in pairs(v.Character:GetDescendants()) do
+                    if part:IsA("BasePart") then
+                        part.Transparency = 0.5
+                        part.Material = Enum.Material.ForceField
+                    end
+                end
+            end
+        end
+    end,
+})
+
+MainTab:CreateToggle({
+    Name = "9. FullBright",
+    CurrentValue = false,
+    Flag = "FullBright",
+    Callback = function(Value)
+        if Value then
+            game:GetService("Lighting").Brightness = 2
+            game:GetService("Lighting").ClockTime = 14
+            game:GetService("Lighting").FogEnd = 100000
+            game:GetService("Lighting").GlobalShadows = false
+        else
+            game:GetService("Lighting").Brightness = 1
+            game:GetService("Lighting").GlobalShadows = true
+        end
+    end,
+})
+
+MainTab:CreateButton({
+    Name = "10. Remove Fog",
+    Callback = function()
+        game:GetService("Lighting").FogEnd = 100000
+    end,
+})
+
+-- Section 3: Combat Hacks
+MainTab:CreateSection("⚔️ COMBAT HACKS")
+
+MainTab:CreateToggle({
+    Name = "11. Auto Clicker",
+    CurrentValue = false,
+    Flag = "AutoClick",
+    Callback = function(Value)
+        local clicking = Value
+        while clicking do
+            wait(0.1)
+            mouse1click()
+        end
+    end,
+})
+
+MainTab:CreateButton({
+    Name = "12. Kill All Players",
+    Callback = function()
+        for i,v in pairs(game.Players:GetPlayers()) do
+            if v ~= game.Players.LocalPlayer then
+                game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = v.Character.HumanoidRootPart.CFrame
+                wait(0.1)
+            end
+        end
+    end,
+})
+
+MainTab:CreateButton({
+    Name = "13. Insta-Kill Tool",
+    Callback = function()
+        local tool = Instance.new("Tool", game.Players.LocalPlayer.Backpack)
+        tool.Name = "Insta-Kill"
+        tool.Activated:Connect(function()
+            local target = game.Players.LocalPlayer:GetMouse().Target
+            if target and target.Parent:FindFirstChild("Humanoid") then
+                target.Parent.Humanoid.Health = 0
+            end
+        end)
+    end,
+})
+
+MainTab:CreateToggle({
+    Name = "14. AimBot",
+    CurrentValue = false,
+    Flag = "Aimbot",
+    Callback = function(Value)
+        local aimbot = Value
+        local player = game:GetService("Players").LocalPlayer
+        local mouse = player:GetMouse()
+        
+        while aimbot do
+            wait()
+            local closest = nil
+            local dist = math.huge
+            
+            for i,v in pairs(game:GetService("Players"):GetPlayers()) do
+                if v ~= player and v.Character and v.Character:FindFirstChild("HumanoidRootPart") then
+                    local mag = (v.Character.HumanoidRootPart.Position - player.Character.HumanoidRootPart.Position).magnitude
+                    if mag < dist then
+                        dist = mag
+                        closest = v
+                    end
+                end
+            end
+            
+            if closest then
+                mouse.Target = closest.Character.HumanoidRootPart
+            end
+        end
+    end,
+})
+
+-- Section 4: Utility
+MainTab:CreateSection("🔧 UTILITY")
+
+MainTab:CreateButton({
+    Name = "15. B-Tools",
+    Callback = function()
+        for i = 1, 4 do
+            local tool = Instance.new("HopperBin", game.Players.LocalPlayer.Backpack)
+            tool.BinType = i
+        end
+    end,
+})
+
+MainTab:CreateButton({
+    Name = "16. Anti-Lag",
+    Callback = function()
+        for i,v in pairs(game:GetDescendants()) do
+            if v:IsA("Part") and v.Material == Enum.Material.Plastic then
+                v.Material = Enum.Material.SmoothPlastic
+            end
+        end
+    end,
+})
+
+MainTab:CreateButton({
+    Name = "17. FPS Boost",
+    Callback = function()
+        settings().Rendering.QualityLevel = 1
+        game:GetService("Lighting").GlobalShadows = false
+        game:GetService("Lighting").Technology = Enum.Technology.Shadowless
+    end,
+})
+
+MainTab:CreateToggle({
+    Name = "18. Auto Farm (Generic)",
+    CurrentValue = false,
+    Flag = "AutoFarm",
+    Callback = function(Value)
+        -- Generic auto-farm template
+        local farming = Value
+        while farming do
+            wait(1)
+            -- Add game-specific farming logic here
+        end
+    end,
+})
+
+MainTab:CreateButton({
+    Name = "19. Item ESP",
+    Callback = function()
+        for i,v in pairs(workspace:GetDescendants()) do
+            if v:IsA("BasePart") and v.Name:find("Coin") or v.Name:find("Cash") then
+                local billboard = Instance.new("BillboardGui", v)
+                billboard.Size = UDim2.new(0, 100, 0, 100)
+                billboard.AlwaysOnTop = true
+                
+                local text = Instance.new("TextLabel", billboard)
+                text.Size = UDim2.new(1, 0, 1, 0)
+                text.Text = v.Name
+                text.TextColor3 = Color3.fromRGB(255, 215, 0)
+                text.BackgroundTransparency = 1
+            end
+        end
+    end,
+})
+
+MainTab:CreateButton({
+    Name = "20. Teleport GUI",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/Storm99999/whitelistkeys/main/SCRIPTS_FREE/TeleportGUI.lua"))()
+    end,
+})
+
+-- 🛠️ MISC TAB - 20+ Features
+local MiscTab = Window:CreateTab("🛠️ MISC", 7733960981)
+
+-- Section 1: Executor & Scripts
+MiscTab:CreateSection("📝 EXECUTOR & SCRIPTS")
+
+local CodeBox = MiscTab:CreateInput({
+    Name = "1. Lua Executor",
+    PlaceholderText = "Execute Lua code here...",
+    RemoveTextAfterFocusLost = false,
+    Callback = function(Text)
+        local success, err = pcall(function()
+            loadstring(Text)()
+        end)
+        if not success then
+            Rayfield:Notify({
+                Title = "Execution Error",
+                Content = tostring(err),
+                Duration = 5,
+                Image = 7733960981
+            })
+        end
+    end,
+})
+
+MiscTab:CreateButton({
+    Name = "2. Load Infinite Yield",
+    Callback = function()
+        loadstring(game:HttpGet('https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source'))()
+    end,
+})
+
+MiscTab:CreateButton({
+    Name = "3. Load Dex Explorer",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/peyton2465/Dex/master/out.lua"))()
+    end,
+})
+
+MiscTab:CreateButton({
+    Name = "melekagordo password: melekagordo",
+    Callback = function()
+        loadstring(game:HttpGet("https://pastebin.com/raw/23ykrgFY"))()
+    end,
+})
+
+MiscTab:CreateButton({
+    Name = "5. Load CMD-X",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/CMD-X/CMD-X/master/Source"))()
+    end,
+})
+
+-- Section 2: Player Mods
+MiscTab:CreateSection("👤 PLAYER MODIFICATIONS")
+
+MiscTab:CreateButton({
+    Name = "6. Reset Character",
+    Callback = function()
+        game.Players.LocalPlayer.Character:BreakJoints()
+    end,
+})
+
+MiscTab:CreateButton({
+    Name = "7. God Mode (Client)",
+    Callback = function()
+        game.Players.LocalPlayer.Character.Humanoid.Name = "1"
+        local newHum = Instance.new("Humanoid")
+        newHum.Parent = game.Players.LocalPlayer.Character
+        game.Players.LocalPlayer.Character.Humanoid:Destroy()
+        workspace.CurrentCamera.CameraSubject = newHum
+    end,
+})
+
+MiscTab:CreateButton({
+    Name = "8. Invisibility",
+    Callback = function()
+        for i,v in pairs(game.Players.LocalPlayer.Character:GetDescendants()) do
+            if v:IsA("BasePart") then
+                v.Transparency = 1
+            end
+        end
+    end,
+})
+
+MiscTab:CreateButton({
+    Name = "9. Big Head",
+    Callback = function()
+        game.Players.LocalPlayer.Character.Head.Size = Vector3.new(5, 5, 5)
+    end,
+})
+
+MiscTab:CreateButton({
+    Name = "10. Tiny Character",
+    Callback = function()
+        game.Players.LocalPlayer.Character:ScaleTo(0.5)
+    end,
+})
+
+-- Section 3: Fun Features
+MiscTab:CreateSection("🎮 FUN FEATURES")
+
+MiscTab:CreateButton({
+    Name = "11. Fire Everyone",
+    Callback = function()
+        for i,v in pairs(game.Players:GetPlayers()) do
+            if v ~= game.Players.LocalPlayer then
+                local fire = Instance.new("Fire", v.Character.HumanoidRootPart)
+                fire.Size = 25
+            end
+        end
+    end,
+})
+
+MiscTab:CreateButton({
+    Name = "12. Forcefield All",
+    Callback = function()
+        for i,v in pairs(game.Players:GetPlayers()) do
+            Instance.new("ForceField", v.Character)
+        end
+    end,
+})
+
+MiscTab:CreateButton({
+    Name = "13. Moon Gravity",
+    Callback = function()
+        workspace.Gravity = 10
+    end,
+})
+
+MiscTab:CreateButton({
+    Name = "14. Zero Gravity",
+    Callback = function()
+        workspace.Gravity = 0
+    end,
+})
+
+MiscTab:CreateButton({
+    Name = "15. Super Gravity",
+    Callback = function()
+        workspace.Gravity = 196.2
+    end,
+})
+
+-- Section 4: Utility
+MiscTab:CreateSection("⚙️ UTILITY")
+
+MiscTab:CreateToggle({
+    Name = "16. Anti-AFK",
+    CurrentValue = false,
+    Flag = "AntiAFK",
+    Callback = function(Value)
+        if Value then
+            local VirtualUser = game:GetService("VirtualUser")
+            game:GetService("Players").LocalPlayer.Idled:connect(function()
+                VirtualUser:CaptureController()
+                VirtualUser:ClickButton2(Vector2.new())
+            end)
+        end
+    end,
+})
+
+MiscTab:CreateButton({
+    Name = "17. Rejoin Server",
+    Callback = function()
+        game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId, game.JobId)
+    end,
+})
+
+MiscTab:CreateButton({
+    Name = "18. Server Hop",
+    Callback = function()
+        local Http = game:GetService("HttpService")
+        local TPS = game:GetService("TeleportService")
+        local Players = game:GetService("Players")
+        
+        local function getServers()
+            local servers = {}
+            local req = Http:RequestAsync({
+                Url = "https://games.roblox.com/v1/games/" .. game.PlaceId .. "/servers/Public?limit=100",
+                Method = "GET"
+            })
+            if req.Success then
+                local data = Http:JSONDecode(req.Body)
+                for _, server in pairs(data.data) do
+                    if server.playing < server.maxPlayers then
+                        table.insert(servers, server)
+                    end
+                end
+            end
+            return servers
+        end
+        
+        local servers = getServers()
+        if #servers > 0 then
+            TPS:TeleportToPlaceInstance(game.PlaceId, servers[math.random(1, #servers)].id)
+        end
+    end,
+})
+
+MiscTab:CreateButton({
+    Name = "19. Copy Game ID",
+    Callback = function()
+        setclipboard(tostring(game.PlaceId))
+        Rayfield:Notify({
+            Title = "Copied",
+            Content = "Game ID copied to clipboard: " .. game.PlaceId,
+            Duration = 5,
+            Image = 7733960981
+        })
+    end,
+})
+
+MiscTab:CreateButton({
+    Name = "20. Save Position",
+    Callback = function()
+        local pos = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame
+        writefile("saved_position.txt", tostring(pos))
+        Rayfield:Notify({
+            Title = "Position Saved",
+            Content = "Position saved to file",
+            Duration = 5,
+            Image = 7733960981
+        })
+    end,
+})
+
+-- 🌐 SERVER TAB - 20+ Features
+local ServerTab = Window:CreateTab("🌐 SERVER", 7733960981)
+
+-- Section 1: Server Control
+ServerTab:CreateSection("🎮 SERVER CONTROL")
+
+ServerTab:CreateButton({
+    Name = "1. Kick All Players",
+    Callback = function()
+        for i,v in pairs(game.Players:GetPlayers()) do
+            if v ~= game.Players.LocalPlayer then
+                v:Kick("Kicked by exploit")
+            end
+        end
+    end,
+})
+
+ServerTab:CreateButton({
+    Name = "2. Crash Server",
+    Callback = function()
+        while true do
+            for i = 1, 1000 do
+                Instance.new("Part", workspace)
+            end
+            wait()
+        end
+    end,
+})
+
+ServerTab:CreateButton({
+    Name = "3. Lag Server",
+    Callback = function()
+        for i = 1, 1000 do
+            local part = Instance.new("Part", workspace)
+            part.Anchored = true
+            part.Size = Vector3.new(1000, 1000, 1000)
+            part.Position = Vector3.new(math.random(-5000, 5000), math.random(-5000, 5000), math.random(-5000, 5000))
+        end
+    end,
+})
+
+ServerTab:CreateButton({
+    Name = "4. Delete Map",
+    Callback = function()
+        for i,v in pairs(workspace:GetChildren()) do
+            if v:IsA("BasePart") then
+                v:Destroy()
+            end
+        end
+    end,
+})
+
+ServerTab:CreateButton({
+    Name = "5. Spawn 1000 Parts",
+    Callback = function()
+        for i = 1, 1000 do
+            local part = Instance.new("Part", workspace)
+            part.Size = Vector3.new(5, 5, 5)
+            part.Position = Vector3.new(math.random(-100, 100), math.random(0, 100), math.random(-100, 100))
+            part.BrickColor = BrickColor.random()
+        end
+    end,
+})
+
+-- Section 2: Admin Commands
+ServerTab:CreateSection("⚙️ ADMIN COMMANDS")
+
+ServerTab:CreateButton({
+    Name = "6. Fake Admin (Chat)",
+    Callback = function()
+        game:GetService("ReplicatedStorage").DefaultChatSystemChatEvents.SayMessageRequest:FireServer("/e Hello I'm Admin", "All")
+    end,
+})
+
+ServerTab:CreateButton({
+    Name = "7. Chat Spammer",
+    Callback = function()
+        for i = 1, 10 do
+            game:GetService("ReplicatedStorage").DefaultChatSystemChatEvents.SayMessageRequest:FireServer("SPAM " .. i, "All")
+            wait(0.5)
+        end
+    end,
+})
+
+ServerTab:CreateButton({
+    Name = "8. Announcement",
+    Callback = function()
+        game:GetService("ReplicatedStorage").DefaultChatSystemChatEvents.SayMessageRequest:FireServer("⚠️ SERVER HACKED BY EXPLOIT ⚠️", "All")
+    end,
+})
+
+-- Section 3: Exploit Features
+ServerTab:CreateSection("💀 EXPLOIT FEATURES")
+
+ServerTab:CreateButton({
+    Name = "9. Unlock All GUIs",
+    Callback = function()
+        for i,v in pairs(game:GetDescendants()) do
+            if v:IsA("TextButton") or v:IsA("Frame") then
+                v.Visible = true
+            end
+        end
+    end,
+})
+
+ServerTab:CreateButton({
+    Name = "10. Freecam",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/FilteringEnabled/FE-Freecam/main/source.lua"))()
+    end,
+})
+
+ServerTab:CreateButton({
+    Name = "11. View All Players",
+    Callback = function()
+        for i,v in pairs(game.Players:GetPlayers()) do
+            if v ~= game.Players.LocalPlayer then
+                workspace.CurrentCamera.CameraSubject = v.Character.Humanoid
+                wait(2)
+            end
+        end
+        workspace.CurrentCamera.CameraSubject = game.Players.LocalPlayer.Character.Humanoid
+    end,
+})
+
+ServerTab:CreateButton({
+    Name = "12. No Clip Fly",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/XNEOFF/FlyGuiV3/main/FlyGuiV3.txt"))()
+    end,
+})
+
+ServerTab:CreateButton({
+    Name = "13. Speed Hack x10",
+    Callback = function()
+        game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 160
+    end,
+})
+
+ServerTab:CreateButton({
+    Name = "14. Jump Hack x10",
+    Callback = function()
+        game.Players.LocalPlayer.Character.Humanoid.JumpPower = 50
+    end,
+})
+
+-- Section 4: Advanced
+ServerTab:CreateSection("🔬 ADVANCED")
+
+ServerTab:CreateButton({
+    Name = "15. Script dumper",
+    Callback = function()
+        for i,v in pairs(game:GetDescendants()) do
+            if v:IsA("Script") or v:IsA("LocalScript") then
+                print("Script Found: " .. v:GetFullName())
+            end
+        end
+    end,
+})
+
+ServerTab:CreateButton({
+    Name = "16. Remote Logger",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"))()
+        Rayfield:Notify({
+            Title = "Remote Logger",
+            Content = "Use Infinite Yield's remote spy feature",
+            Duration = 5,
+            Image = 7733960981
+        })
+    end,
+})
+
+ServerTab:CreateButton({
+    Name = "17. Instance Creator",
+    Callback = function()
+        local part = Instance.new("Part", workspace)
+        part.Size = Vector3.new(10, 10, 10)
+        part.Position = Vector3.new(0, 10, 0)
+        part.BrickColor = BrickColor.new("Bright red")
+        part.Material = Enum.Material.Neon
+    end,
+})
+
+ServerTab:CreateButton({
+    Name = "18. Memory Viewer",
+    Callback = function()
+        local memory = game:GetService("Stats"):GetMemoryUsageMb()
+        Rayfield:Notify({
+            Title = "Memory Usage",
+            Content = "Current: " .. memory .. " MB",
+            Duration = 5,
+            Image = 7733960981
+        })
+    end,
+})
+
+ServerTab:CreateButton({
+    Name = "19. FPS Counter",
+    Callback = function()
+        local fps = 0
+        local lastTime = tick()
+        local function updateFPS()
+            fps = fps + 1
+            if tick() - lastTime >= 1 then
+                Rayfield:Notify({
+                    Title = "FPS Counter",
+                    Content = "Current FPS: " .. fps,
+                    Duration = 1,
+                    Image = 7733960981
+                })
+                fps = 0
+                lastTime = tick()
+            end
+        end
+        game:GetService("RunService").RenderStepped:Connect(updateFPS)
+    end,
+})
+
+ServerTab:CreateButton({
+    Name = "20. Script Hub Loader",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/zzerexx/scripts/main/UniversalScriptHub.lua"))()
+    end,
+})
+
+-- 💀 OP FEATURES TAB - 20+ Features
+local OPFeaturesTab = Window:CreateTab("💀 OP FEATURES", 7733960981)
+
+-- Section 1: Ultimate Hacks
+OPFeaturesTab:CreateSection("☠️ ULTIMATE HACKS")
+
+OPFeaturesTab:CreateButton({
+    Name = "1. Infinite Yield",
+    Callback = function()
+        loadstring(game:HttpGet('https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source'))()
+    end,
+})
+
+OPFeaturesTab:CreateButton({
+    Name = "2. Dex Explorer V4",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/peyton2465/Dex/master/out.lua"))()
+    end,
+})
+
+OPFeaturesTab:CreateButton({
+    Name = "Op trolling",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/yofriendfromschool1/Sky-Hub/main/FE%20Trolling%20GUI.luau"))()
+    end,
+})
+
+OPFeaturesTab:CreateButton({
+    Name = "4. Midnight Hub",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/yeahblxr/-Midnight-hub/refs/heads/main/Midnight%20Hub"))()
+    end,
+})
+
+OPFeaturesTab:CreateButton({
+    Name = "5. Nameless admin",
+    Callback = function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Nameless-admin-v250-script-87765"))()
+    end,
+})
+
+-- Section 2: Game Specific
+OPFeaturesTab:CreateSection("🎮 GAME-SPECIFIC")
+
+OPFeaturesTab:CreateButton({
+    Name = "6. Infectious smile",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/ADSKerOffical/SmileGUI/main/SmileHax33"))()
+    end,
+})
+
+OPFeaturesTab:CreateButton({
+    Name = "7. Luna HUB",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/hanan801/LunarScript/main/LunarScript-v4-kys.lua"))()
+    end,
+})
+
+OPFeaturesTab:CreateButton({
+    Name = "8. MM2",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/Muhammad6196/Project-WD/main/MurderMystery2.lua"))()
+    end,
+})
+
+OPFeaturesTab:CreateButton({
+    Name = "9. Phantom Forces",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptware/scripts/main/phantom-forces.lua"))()
+    end,
+})
+
+OPFeaturesTab:CreateButton({
+    Name = "10. Prison Life",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/Vynixius/main/Prison%20Life"))()
+    end,
+})
+
+-- Section 3: Advanced Exploits
+OPFeaturesTab:CreateSection("⚡ ADVANCED")
+
+OPFeaturesTab:CreateButton({
+    Name = "11. FE God Mode",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/FilteringEnabled/FE-God-Mode/main/source.lua"))()
+    end,
+})
+
+OPFeaturesTab:CreateButton({
+    Name = "12. FE Fly",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/FilteringEnabled/FE-Fly/main/source.lua"))()
+    end,
+})
+
+OPFeaturesTab:CreateButton({
+    Name = "13. FE Script Hub",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/NotEnoughJack/LuaFluentDependancies/refs/heads/main/main.lua"))()
+    end,
+})
+
+OPFeaturesTab:CreateButton({
+    Name = "14. Universal Aimbot",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/Stefanuk12/ROBLOX/master/Universal/AimBot.lua"))()
+    end,
+})
+
+OPFeaturesTab:CreateButton({
+    Name = "15. Universal ESP",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/Stefanuk12/ROBLOX/master/Universal/ESP.lua"))()
+    end,
+})
+
+-- Section 4: Ultimate Power
+OPFeaturesTab:CreateSection("💥 ULTIMATE POWER")
+
+OPFeaturesTab:CreateButton({
+    Name = "16. Auto Executor",
+    Callback = function()
+        -- Auto-execute popular scripts
+        loadstring(game:HttpGet('https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source'))()
+        wait(1)
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/peyton2465/Dex/master/out.lua"))()
+        wait(1)
+        loadstring(game:HttpGet("https://github.com/exxtremestuffs/SimpleSpySource/raw/master/SimpleSpy.lua"))()
+    end,
+})
+
+OPFeaturesTab:CreateButton({
+    Name = "17. Script Blender",
+    Callback = function()
+        -- Multiple scripts in one
+        Rayfield:Notify({
+            Title = "Script Blender",
+            Content = "Loading multiple scripts...",
+            Duration = 5,
+            Image = 7733960981
+        })
+        -- Add your favorite scripts here
+    end,
+})
+
+OPFeaturesTab:CreateButton({
+    Name = "18. Ultimate GUI",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/zzerexx/scripts/main/UniversalScriptHub.lua"))()
+    end,
+})
+
+OPFeaturesTab:CreateButton({
+    Name = "19. Premium Scripts",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/IceMinisterq/Universal-Script/main/Main.lua"))()
+    end,
+})
+
+OPFeaturesTab:CreateButton({
+    Name = "20. DarkHub",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/RandomAdamYT/DarkHub/master/Init"))()
+    end,
+})
+
+-- Initialize
+Rayfield:LoadConfiguration()
+Rayfield:Notify({
+    Title = "Thanks for using PlushyHUB",
+    Content = "80+ Features Available! Use Responsibly.",
+    Duration = 10,
+    Image = 7733960981
+})
+
+print("PlushyHUB!")
+print("Features: 80+ across 4 tabs")
+print("Password: Lemon (From Discord)")rt and updates: https://discord.gg/Y9kxmqXf3w")
